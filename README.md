@@ -21,3 +21,6 @@ embeddings are not included because of their size.
 
 ## Requirements
 See `requirements.txt`. GPU feature extraction used one multi-instance partition of an NVIDIA H100.
+
+## Licence
+MIT, see `LICENSE`.
