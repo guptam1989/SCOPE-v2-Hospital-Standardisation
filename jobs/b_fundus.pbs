@@ -1,0 +1,14 @@
+#!/bin/bash
+#PBS -N b_fundus
+#PBS -q cpuq
+#PBS -l select=1:ncpus=4:mem=24gb
+#PBS -l walltime=30:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/b_fundus.log
+cd $FRAGMM_DIR
+exec > >(tee logs/b_fundus.live) 2>&1
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 NCPUS=4 ENCS=medsiglip,bclip PRIMARY=medsiglip
+venv/bin/python -W ignore code/carp.py fundus fov results/auto_fundus.json 3 2>&1 | grep -vE "Warning|warn|Converg"
+venv/bin/python -W ignore code/carp.py fundus raw results/auto_fundus_raw.json 0 2>&1 | grep -vE "Warning|warn|Converg"
+export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
+venv/bin/python -W ignore code/baselines.py fundus fov results/base_fundus 2>&1 | grep -vE "Warning|warn|Converg"

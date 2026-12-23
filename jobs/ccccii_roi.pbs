@@ -1,0 +1,14 @@
+#!/bin/bash
+#PBS -N cc_roi
+#PBS -q workq
+#PBS -l select=1:ncpus=6:ngpus=1:mem=32gb
+#PBS -l walltime=02:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/ccccii_roi.log
+cd $FRAGMM_DIR
+export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
+export CUDA_VISIBLE_DEVICES=$(python3 code/pick_mig.py); echo "pinned to single MIG: $CUDA_VISIBLE_DEVICES"
+TMP=/tmp/fragmm_$PBS_JOBID; mkdir -p $TMP; trap "rm -rf $TMP" EXIT
+D=""; for i in 1 2 3; do mkdir -p $TMP/t$i; ~/.local/bin/kaggle datasets download -d fakaframe082/cc-ccii -p $TMP/t$i --unzip -q && { D=$TMP/t$i; break; }; sleep 30; done; [ -n "$D" ] || exit 1
+venv/bin/python code/extract_harmonised.py ccccii $D roi 2>&1 | grep -vE "Warning|warn|tensorflow|cuda_|absl|oneDNN|AVX|use_fast"
+ls -la features | grep ccccii

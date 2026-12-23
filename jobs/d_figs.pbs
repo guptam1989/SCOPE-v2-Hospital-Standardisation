@@ -1,0 +1,11 @@
+#!/bin/bash
+#PBS -N d_figs
+#PBS -q cpuq
+#PBS -l select=1:ncpus=1:mem=4gb
+#PBS -l walltime=00:20:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/d_figs.log
+cd $FRAGMM_DIR
+unset PYTHONPATH PYTHONHOME
+export OMP_NUM_THREADS=1
+venv/bin/python code/make_fig_portrait.py

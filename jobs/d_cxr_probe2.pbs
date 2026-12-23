@@ -1,0 +1,12 @@
+#!/bin/bash
+#PBS -N d_cxr_probe2
+#PBS -q cpuq
+#PBS -l select=1:ncpus=1:mem=4gb
+#PBS -l walltime=03:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/d_cxr_probe2.log
+cd $FRAGMM_DIR
+unset PYTHONPATH PYTHONHOME
+export OMP_NUM_THREADS=1
+/apps/compilers/anaconda3/bin/python code/probe_cxr.py cxr_meta 2>&1 | grep -v "outdated"
+cd cxr_meta || exit 1; for z in $(find . -name "*.zip"); do unzip -o -q $z -d $(dirname $z) && rm $z; done; find . -type f | xargs ls -la

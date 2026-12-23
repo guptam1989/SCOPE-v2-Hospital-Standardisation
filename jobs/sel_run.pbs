@@ -1,0 +1,17 @@
+#!/bin/bash
+#PBS -q cpuq
+#PBS -N scope_sel
+#PBS -l select=1:ncpus=8:mem=30gb
+#PBS -l walltime=16:00:00
+#PBS -j oe
+# SCOPE-S extension: SCOPE and SCOPE with nested (training-sources-only) encoder selection, all protocols.
+cd $FRAGMM_DIR
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 NCPUS=2 PYTHONUNBUFFERED=1 SEL=only
+for KV in matched:roi ct:roi ct:raw camelyon:stain camelyon:raw lab:-; do
+  KIND=${KV%%:*}; VAR=${KV##*:}
+  L=logs/sel_${KIND}_${VAR}.live
+  venv/bin/python code/scope.py $KIND $VAR results/sel_${KIND}_${VAR}.json > $L 2>&1
+  echo "python exit code $?" >> $L
+done
+venv/bin/python code/stats_scope.py results scope_roi > logs/sel_stats.live 2>&1
+venv/bin/python code/mechanism.py > logs/mechanism.live 2>&1; echo "python exit code $?" >> logs/mechanism.live

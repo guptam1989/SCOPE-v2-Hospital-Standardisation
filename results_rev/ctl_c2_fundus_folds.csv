@@ -1,0 +1,5 @@
+site,all_full_rank,rank_combat_nc_medsiglip,rank_combat_nc_bclip,rank_combat_cls_medsiglip,rank_combat_cls_bclip
+APTOS,True,True,True,True,True
+EyePACS,True,True,True,True,True
+IDRiD,True,True,True,True,True
+Messidor2,True,True,True,True,True

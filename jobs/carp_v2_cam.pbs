@@ -1,0 +1,17 @@
+#!/bin/bash
+#PBS -N carp_v2_cam
+#PBS -q cpuq
+#PBS -l select=1:ncpus=4:mem=24gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/carp_v2_cam.log
+cd $FRAGMM_DIR
+exec > >(tee logs/carp_v2_cam.live) 2>&1
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 NCPUS=4
+venv/bin/python - <<'PY'
+import numpy as np
+a = np.load("features/camelyon_stain_bclip.npz", allow_pickle=True); b = np.load("features/camelyon_stain_medsiglip.npz", allow_pickle=True)
+print("rows aligned with v1:", (a["pid"] == b["pid"]).all() and (a["cls"] == b["cls"]).all(), b["X"].shape)
+PY
+export ENCS=medsiglip,uni2,phikon2 PRIMARY=uni2
+venv/bin/python -W ignore code/carp.py camelyon stain results/carp_v2_camelyon_stain.json 1 2>&1 | grep -vE "Warning|warn|Converg"

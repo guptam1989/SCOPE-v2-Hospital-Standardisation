@@ -1,0 +1,16 @@
+#!/bin/bash
+#PBS -N d_cxr_run
+#PBS -q cpuq
+#PBS -l select=1:ncpus=8:mem=32gb
+#PBS -l walltime=24:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/d_cxr_run.log
+cd $FRAGMM_DIR
+unset PYTHONPATH PYTHONHOME
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NCPUS=4
+venv/bin/python -W ignore code/scope_rev.py cxr all 3 > logs/d_rev_cxr.live 2>&1; echo cxr exit $?
+export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 NCPUS=8
+TEST_MIN=30 ENCS=medsiglip,bclip venv/bin/python -W ignore code/baselines.py cxr raw results/base_cxr_raw > logs/d_base_cxr.live 2>&1; echo bs exit $?
+cp tables/numbers_rev.tex tables/numbers_rev_preF.tex; cp tables/rev_loso.tex tables/rev_loso_preF.tex; cp tables/rev_base.tex tables/rev_base_preF.tex; cp tables/rev_conf.tex tables/rev_conf_preF.tex
+export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 NCPUS=1
+venv/bin/python -W ignore code/stats_rev.py > logs/d_stats.live 2>&1; echo stats exit $?

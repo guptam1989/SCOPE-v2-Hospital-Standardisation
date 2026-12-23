@@ -1,0 +1,10 @@
+#!/bin/bash
+#PBS -N fragmm_ct2
+#PBS -q cpuq
+#PBS -l select=1:ncpus=8:mem=32gb
+#PBS -l walltime=04:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/deconf_ct2.log
+cd $FRAGMM_DIR
+export OMP_NUM_THREADS=8
+venv/bin/python code/deconf.py ct features/largect_dinov2.npz,features/ccccii_dinov2.npz results/deconf_ct2.json 2>&1 | grep -vE "Warning|warn"

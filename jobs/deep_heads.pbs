@@ -1,0 +1,10 @@
+#!/bin/bash
+#PBS -N fragmm_deep
+#PBS -q workq
+#PBS -l select=1:ncpus=4:ngpus=1:mem=24gb
+#PBS -l walltime=06:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/deep_heads.log
+cd $FRAGMM_DIR
+export CUDA_VISIBLE_DEVICES=$(python3 code/pick_mig.py); echo "pinned to single MIG: $CUDA_VISIBLE_DEVICES"
+venv/bin/python code/deep_heads.py ct features/largect_dinov2.npz,features/ccccii_dinov2.npz results/deep_ct.csv 3 2>&1 | grep -vE "Warning|warn"

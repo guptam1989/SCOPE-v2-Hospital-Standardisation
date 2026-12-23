@@ -1,0 +1,13 @@
+#!/bin/bash
+#PBS -N c_rev_c
+#PBS -q cpuq
+#PBS -l select=1:ncpus=8:mem=32gb
+#PBS -l walltime=24:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/c_rev_c.log
+cd $FRAGMM_DIR
+unset PYTHONPATH PYTHONHOME
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NCPUS=4
+venv/bin/python -W ignore code/scope_rev.py camelyon all 3 > logs/c_rev_camelyon.live 2>&1; echo cam exit $?
+export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 NCPUS=8
+ENCS=uni2,phikon2,medsiglip,bclip venv/bin/python -W ignore code/baselines.py camelyon raw results/base_camelyon_raw > logs/c_base_camelyon.live 2>&1; echo bc exit $?

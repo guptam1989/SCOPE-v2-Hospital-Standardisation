@@ -1,0 +1,17 @@
+#!/bin/bash
+#PBS -N b_rerun
+#PBS -q cpuq
+#PBS -l select=1:ncpus=8:mem=32gb
+#PBS -l walltime=08:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/b_rerun.log
+cd $FRAGMM_DIR
+unset PYTHONPATH PYTHONHOME
+export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 NCPUS=8
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NCPUS=2 ENCS=medsiglip,bclip PRIMARY=medsiglip venv/bin/python -W ignore code/carp.py fundus fov results/auto_fundus.json 3 > logs/b_fconf.live 2>&1; echo fconf exit $?; ls -la results/auto_fundus_conf.csv
+ENCS=medsiglip,bclip venv/bin/python -W ignore code/baselines.py ct roi results/base_ct > logs/b_base_ct.live 2>&1; tail -n 3 logs/b_base_ct.live
+ENCS=uni2,phikon2,medsiglip,bclip venv/bin/python -W ignore code/baselines.py camelyon stain results/base_camelyon > logs/b_base_camelyon.live 2>&1; tail -n 3 logs/b_base_camelyon.live
+ENCS=medsiglip,bclip venv/bin/python -W ignore code/baselines.py isic sog results/base_isic > logs/b_base_isic.live 2>&1; tail -n 3 logs/b_base_isic.live
+ENCS=medsiglip,bclip venv/bin/python -W ignore code/baselines.py fundus fov results/base_fundus > logs/b_base_fundus.live 2>&1; tail -n 3 logs/b_base_fundus.live
+venv/bin/python -W ignore code/stats_v2.py > logs/b_stats_v2.live 2>&1
+venv/bin/python -W ignore code/stats_b.py > logs/b_stats_b.live 2>&1; tail -n 60 logs/b_stats_b.live

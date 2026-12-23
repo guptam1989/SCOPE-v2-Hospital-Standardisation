@@ -1,0 +1,11 @@
+#!/bin/bash
+#PBS -N b_p1
+#PBS -q cpuq
+#PBS -l select=1:ncpus=8:mem=32gb
+#PBS -l walltime=06:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/b_p1.log
+cd $FRAGMM_DIR
+unset PYTHONPATH PYTHONHOME
+export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 NO_TORCH=1
+venv/bin/python -W ignore code/phase1_ablation.py 2>&1 | tail -n 80

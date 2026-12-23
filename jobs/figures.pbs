@@ -1,0 +1,11 @@
+#!/bin/bash
+#PBS -N fragmm_figs
+#PBS -q cpuq
+#PBS -l select=1:ncpus=2:mem=8gb
+#PBS -l walltime=00:30:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/figures.log
+cd $FRAGMM_DIR
+grep -q lab_transfer.csv code/within_source.py || sed -i 's#^print("rows=train#M.to_csv("results/lab_transfer.csv")\nprint("rows=train#' code/within_source.py
+venv/bin/python code/within_source.py 2>&1 | grep -vi warn
+venv/bin/python code/make_figures.py

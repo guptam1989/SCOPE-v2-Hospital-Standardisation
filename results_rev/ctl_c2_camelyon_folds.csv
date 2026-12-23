@@ -1,0 +1,6 @@
+site,all_full_rank,rank_combat_nc_uni2,rank_combat_nc_phikon2,rank_combat_nc_medsiglip,rank_combat_nc_bclip,rank_combat_cls_uni2,rank_combat_cls_phikon2,rank_combat_cls_medsiglip,rank_combat_cls_bclip
+H0,True,True,True,True,True,True,True,True,True
+H1,True,True,True,True,True,True,True,True,True
+H2,True,True,True,True,True,True,True,True,True
+H3,True,True,True,True,True,True,True,True,True
+H4,True,True,True,True,True,True,True,True,True

@@ -1,0 +1,12 @@
+#!/bin/bash
+#PBS -N i_th1
+#PBS -q cpuq
+#PBS -l select=1:ncpus=4:mem=32gb
+#PBS -l walltime=24:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/i_th1.log
+cd $FRAGMM_DIR
+unset PYTHONPATH PYTHONHOME
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NCPUS=4
+venv/bin/python -W ignore code/theory_sim.py > logs/th_sim.live 2>&1; echo sim $?
+for k in ct camelyon isic; do venv/bin/python -W ignore code/neff_real.py $k 2 > logs/neff_$k.live 2>&1; echo $k $?; done

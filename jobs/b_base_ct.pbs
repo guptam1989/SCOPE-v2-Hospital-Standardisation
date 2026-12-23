@@ -1,0 +1,11 @@
+#!/bin/bash
+#PBS -N b_base_ct
+#PBS -q cpuq
+#PBS -l select=1:ncpus=4:mem=24gb
+#PBS -l walltime=30:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/b_base_ct.log
+cd $FRAGMM_DIR
+exec > >(tee logs/b_base_ct.live) 2>&1
+export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 NUMEXPR_NUM_THREADS=4 NCPUS=4 ENCS=medsiglip,bclip
+venv/bin/python -W ignore code/baselines.py ct roi results/base_ct 2>&1 | grep -vE "Warning|warn|Converg"

@@ -1,0 +1,13 @@
+#!/bin/bash
+#PBS -N n_ctlS
+#PBS -q cpuq
+#PBS -l select=1:ncpus=2:mem=8gb
+#PBS -l walltime=01:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/n_ctlS.log
+# statistics, macros and tables of PLAN_controls.md
+cd $FRAGMM_DIR
+unset PYTHONPATH PYTHONHOME
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NCPUS=2
+venv/bin/python -W ignore code/controls.py stats; echo stats exit $?
+echo ALL_DONE

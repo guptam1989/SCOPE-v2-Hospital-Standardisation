@@ -1,0 +1,11 @@
+#!/bin/bash
+#PBS -N c_stats
+#PBS -q cpuq
+#PBS -l select=1:ncpus=4:mem=16gb
+#PBS -l walltime=04:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/c_stats.log
+cd $FRAGMM_DIR
+unset PYTHONPATH PYTHONHOME
+export OMP_NUM_THREADS=4
+venv/bin/python -W ignore code/stats_rev.py > logs/c_stats.live 2>&1; echo exit $? >> logs/c_stats.live

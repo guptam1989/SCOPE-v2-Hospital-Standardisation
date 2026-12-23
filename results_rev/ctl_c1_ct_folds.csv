@@ -1,0 +1,5 @@
+site,dropped,n_train,n_train_drop,n_dropped,w_scope_all_medsiglip,w_scope_all_bclip,w_scope_drop_medsiglip,w_scope_drop_bclip
+CCCCII,Bjorke;Cohen;Jun;Zhao,1227,831,396,0.5185,0.4815,0.5057,0.4943
+Morozov,Bjorke;Cohen;Jun;Zhao,918,522,396,0.4977,0.5023,0.488,0.512
+Rahimzadeh,Bjorke;Cohen;Jun;Zhao,880,484,396,0.5416,0.4584,0.5164,0.4836
+SPGC,Bjorke;Cohen;Jun;Zhao,1120,724,396,0.5259,0.4741,0.4835,0.5165

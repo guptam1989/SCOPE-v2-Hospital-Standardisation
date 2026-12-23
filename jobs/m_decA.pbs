@@ -1,0 +1,13 @@
+#!/bin/bash
+#PBS -N m_decA
+#PBS -q cpuq
+#PBS -l select=1:ncpus=8:mem=32gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/m_decA.log
+cd $FRAGMM_DIR
+unset PYTHONPATH PYTHONHOME
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NCPUS=8
+mkdir -p results/decomp_run1
+for k in ct camelyon cxr; do cp results/decomp_$k.csv results/decomp_${k}_boot.csv results/decomp_run1/ 2>/dev/null; venv/bin/python -W ignore code/decomp.py $k; echo $k exit $?; done
+echo ALL_DONE

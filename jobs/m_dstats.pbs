@@ -1,0 +1,12 @@
+#!/bin/bash
+#PBS -N m_dstats
+#PBS -q cpuq
+#PBS -l select=1:ncpus=8:mem=32gb
+#PBS -l walltime=06:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/m_dstats.log
+cd $FRAGMM_DIR
+unset PYTHONPATH PYTHONHOME
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NCPUS=8
+venv/bin/python -W ignore code/decomp_stats.py; echo stats exit $?
+echo ALL_DONE

@@ -1,0 +1,20 @@
+# Versions used on the HPC venv (Python 3.12.13)
+torch==2.13.0
+torchvision==0.28.0
+numpy==1.26.4
+scipy==1.15.3
+scikit-learn==1.7.1
+pandas==3.0.5
+matplotlib==3.11.1
+transformers==4.57.6
+timm==1.0.32
+open_clip_torch==4.3.0
+datasets==3.6.0
+huggingface_hub==0.36.2
+sentencepiece==0.2.3
+protobuf==7.37.0
+pillow==11.3.0
+opencv-python==4.11.0.86
+scikit-image==0.25.2
+tqdm==4.67.1
+kaggle==2.2.4

@@ -1,0 +1,13 @@
+#!/bin/bash
+#PBS -N report
+#PBS -q cpuq
+#PBS -l select=1:ncpus=2:mem=8gb
+#PBS -l walltime=01:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/report.log
+cd $FRAGMM_DIR
+export OMP_NUM_THREADS=1
+venv/bin/python code/stats_scope.py results scope_roi > logs/report.live 2>&1
+venv/bin/python code/make_results.py >> logs/report.live 2>&1
+venv/bin/python code/calib.py >> logs/report.live 2>&1
+echo "report exit $?" >> logs/report.live

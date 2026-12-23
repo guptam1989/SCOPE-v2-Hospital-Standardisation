@@ -1,0 +1,12 @@
+#!/bin/bash
+#PBS -N c_final
+#PBS -q cpuq
+#PBS -l select=1:ncpus=4:mem=16gb
+#PBS -l walltime=04:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/c_final.log
+cd $FRAGMM_DIR
+unset PYTHONPATH PYTHONHOME
+export OMP_NUM_THREADS=4
+venv/bin/python -W ignore code/stats_rev.py > logs/c_final.live 2>&1; echo stats exit $? >> logs/c_final.live
+venv/bin/python -W ignore code/make_fig_rev.py >> logs/c_final.live 2>&1; echo fig exit $? >> logs/c_final.live

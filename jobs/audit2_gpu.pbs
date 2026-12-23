@@ -1,0 +1,13 @@
+#!/bin/bash
+#PBS -N a2_gpu
+#PBS -q workq
+#PBS -l select=1:ncpus=8:ngpus=1:mem=32gb
+#PBS -l walltime=14:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/a2_gpu.log
+# Second audit: computational cost and deep DG heads on the final features. One MIG slice only.
+cd $FRAGMM_DIR
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 PYTHONUNBUFFERED=1
+export CUDA_VISIBLE_DEVICES=$(python3 code/pick_mig.py); echo "pinned to single MIG: $CUDA_VISIBLE_DEVICES"
+venv/bin/python code/time_cost.py > logs/a2_time_cost.live 2>&1; echo "python exit code $?" >> logs/a2_time_cost.live
+venv/bin/python code/deep_final.py > logs/a2_deep_final.live 2>&1; echo "python exit code $?" >> logs/a2_deep_final.live

@@ -1,0 +1,19 @@
+#!/bin/bash
+#PBS -N isic
+#PBS -q workq
+#PBS -l select=1:ncpus=6:ngpus=1:mem=32gb
+#PBS -l walltime=08:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/isic.log
+cd $FRAGMM_DIR
+exec > >(tee logs/isic.live) 2>&1
+export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
+export CUDA_VISIBLE_DEVICES=$(python3 code/pick_mig.py); echo "pinned to single MIG: $CUDA_VISIBLE_DEVICES"
+TMP=/tmp/fragmm_$PBS_JOBID; mkdir -p $TMP; trap "rm -rf $TMP" EXIT
+export HF_HOME=$TMP/hf HF_DATASETS_CACHE=$TMP/hfcache
+F="Warning|warn|tensorflow|cuda_|absl|oneDNN|AVX|use_fast"
+ENCSET=v1 venv/bin/python code/extract_harmonised.py isic - raw,sog 2>&1 | grep -vE "$F"
+ENCSET=v2 venv/bin/python code/extract_harmonised.py isic - raw,sog 2>&1 | grep -vE "$F"
+ls -la features | grep isic
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NCPUS=4 ENCS=medsiglip,bclip,dinov2 PRIMARY=medsiglip
+for v in sog raw; do venv/bin/python -W ignore code/carp.py isic $v results/carp_v2_isic_$v.json 2 2>&1 | grep -vE "Warning|warn|Converg|^LOSO C"; done

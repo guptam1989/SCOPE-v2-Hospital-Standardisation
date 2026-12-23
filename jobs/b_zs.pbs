@@ -1,0 +1,15 @@
+#!/bin/bash
+#PBS -N b_zs
+#PBS -q workq
+#PBS -l select=1:ncpus=4:ngpus=1:mem=24gb
+#PBS -l walltime=03:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/b_zs.log
+cd $FRAGMM_DIR
+unset PYTHONPATH PYTHONHOME
+export CUDA_VISIBLE_DEVICES=$(python3 code/pick_mig.py); echo "pinned to single MIG: $CUDA_VISIBLE_DEVICES"
+TMP=/tmp/fragmm_$PBS_JOBID; mkdir -p $TMP; trap "rm -rf $TMP" EXIT
+export HF_HOME=$TMP/hf
+venv/bin/python -m pip install -q "protobuf>=6" 2>&1 | tail -n 2; venv/bin/python -c "import google.protobuf as p;print(p.__version__)"
+venv/bin/python -W ignore code/zeroshot_text.py 2>&1 | tail -n 40
+ls -la features | grep text_

@@ -1,0 +1,13 @@
+#!/bin/bash
+#PBS -N l_decB
+#PBS -q cpuq
+#PBS -l select=1:ncpus=8:mem=32gb
+#PBS -l walltime=24:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/l_decB.log
+cd $FRAGMM_DIR
+unset PYTHONPATH PYTHONHOME
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NCPUS=8
+venv/bin/python -W ignore code/power.py; echo power exit $?
+for k in smdg fundus isic; do venv/bin/python -W ignore code/decomp.py $k; echo $k exit $?; done
+echo ALL_DONE

@@ -1,0 +1,14 @@
+#!/bin/bash
+#PBS -N n_ctlB
+#PBS -q cpuq
+#PBS -l select=1:ncpus=8:mem=32gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/n_ctlB.log
+# C2 of PLAN_controls.md: ComBat with the class label as a protected covariate (all six collections)
+cd $FRAGMM_DIR
+unset PYTHONPATH PYTHONHOME
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NCPUS=8
+date
+for k in ct camelyon isic fundus smdg cxr; do venv/bin/python -W ignore code/controls.py c2 $k; echo $k exit $?; date; done
+echo ALL_DONE

@@ -1,0 +1,10 @@
+#!/bin/bash
+#PBS -N carp_test
+#PBS -q cpuq
+#PBS -l select=1:ncpus=1:mem=4gb
+#PBS -l walltime=00:20:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/carp_test.log
+cd $FRAGMM_DIR
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+venv/bin/python code/carp_selftest.py

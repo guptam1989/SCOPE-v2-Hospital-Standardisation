@@ -1,0 +1,19 @@
+#!/bin/bash
+#PBS -N twin_pilot
+#PBS -q workq
+#PBS -l select=1:ncpus=6:ngpus=1:mem=32gb
+#PBS -l walltime=08:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/twin_pilot.log
+cd $FRAGMM_DIR
+exec > >(tee logs/twin_pilot.live) 2>&1
+export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 NWORK=6
+export CUDA_VISIBLE_DEVICES=$(python3 code/pick_mig.py); echo "pinned to single MIG: $CUDA_VISIBLE_DEVICES"
+TMP=/tmp/fragmm_$PBS_JOBID; mkdir -p $TMP; trap "rm -rf $TMP" EXIT
+export HF_HOME=$TMP/hf
+D=""; for i in 1 2 3; do mkdir -p $TMP/t$i; ~/.local/bin/kaggle datasets download -d maedemaftouni/large-covid19-ct-slice-dataset -p $TMP/t$i --unzip -q && { D=$TMP/t$i; break; }; sleep 30; done; [ -n "$D" ] || exit 1
+export CT_CACHE=$TMP/ct_roi224.npz
+F="Warning|warn|use_fast"
+for pr in conf_Rahimzadeh_Morozov_SPGC_1.0 conf_Rahimzadeh_Morozov_SPGC_0.9; do
+  for m in probe erm cst; do venv/bin/python code/ft_twin.py $D $pr $m 0 results/twin 2>&1 | grep -vE "$F"; done
+done

@@ -1,0 +1,12 @@
+#!/bin/bash
+#PBS -N b_stats
+#PBS -q cpuq
+#PBS -l select=1:ncpus=2:mem=16gb
+#PBS -l walltime=06:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/b_stats.log
+cd $FRAGMM_DIR
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
+venv/bin/python -W ignore code/stats_v2.py > logs/b_stats_v2.live 2>&1
+venv/bin/python -W ignore code/stats_b.py > logs/b_stats_b.live 2>&1
+ls -la tables figures | tail -30

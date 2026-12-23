@@ -1,0 +1,10 @@
+#!/bin/bash
+#PBS -N fragmm_tabs
+#PBS -q cpuq
+#PBS -l select=1:ncpus=4:mem=16gb
+#PBS -l walltime=00:30:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/tables.log
+cd $FRAGMM_DIR
+export OMP_NUM_THREADS=4
+venv/bin/python code/make_tables.py 2>&1 | grep -viE "warn"

@@ -1,0 +1,16 @@
+#!/bin/bash
+#PBS -N fragmm_cnn2
+#PBS -q workq
+#PBS -l select=1:ncpus=6:ngpus=1:mem=32gb
+#PBS -l walltime=10:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/cnn_shortcut2.log
+set -e
+cd $FRAGMM_DIR
+export CUDA_VISIBLE_DEVICES=$(python3 code/pick_mig.py); echo "pinned to single MIG: $CUDA_VISIBLE_DEVICES"
+venv/bin/python -c "import timm" 2>/dev/null || venv/bin/pip install -q timm
+mkdir -p results/preds
+TMP=/tmp/fragmm_$PBS_JOBID; mkdir -p $TMP; trap "rm -rf $TMP" EXIT
+~/.local/bin/kaggle datasets download -d maedemaftouni/large-covid19-ct-slice-dataset -p $TMP --unzip -q
+for seed in 0 1 2; do venv/bin/python code/cnn_shortcut.py $TMP results/cnn_shortcut_s$seed.csv $seed 2>&1 | grep -vE "Warning|warn"; done
+venv/bin/python code/matched_compare.py results 2>&1 | grep -vE "Warning|warn"

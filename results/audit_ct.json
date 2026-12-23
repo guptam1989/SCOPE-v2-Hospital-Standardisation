@@ -1,0 +1,58 @@
+{
+ "n_patients": 1305,
+ "n_sources": 8,
+ "table": {
+  "COVID": {
+   "Rahimzadeh": 68,
+   "Morozov": 50,
+   "Zhao": 255,
+   "SPGC": 55,
+   "Bjorke": 100,
+   "CCCCII": 30,
+   "Cohen": 21,
+   "Jun": 20,
+   "Total": 599
+  },
+  "CAP": {
+   "Rahimzadeh": 0,
+   "Morozov": 0,
+   "Zhao": 0,
+   "SPGC": 54,
+   "Bjorke": 0,
+   "CCCCII": 29,
+   "Cohen": 0,
+   "Jun": 0,
+   "Total": 83
+  },
+  "Normal": {
+   "Rahimzadeh": 274,
+   "Morozov": 254,
+   "Zhao": 0,
+   "SPGC": 76,
+   "Bjorke": 0,
+   "CCCCII": 19,
+   "Cohen": 0,
+   "Jun": 0,
+   "Total": 623
+  },
+  "Total": {
+   "Rahimzadeh": 342,
+   "Morozov": 304,
+   "Zhao": 255,
+   "SPGC": 185,
+   "Bjorke": 100,
+   "CCCCII": 78,
+   "Cohen": 21,
+   "Jun": 20,
+   "Total": 1305
+  }
+ },
+ "src_acc_dinov2": 0.9409961685823754,
+ "src_bacc_dinov2": 0.8098138693417332,
+ "src_majority": 0.2620689655172414,
+ "src_bacc_covidonly_dinov2": 0.8101995798319328,
+ "covidonly_n_sources": 8,
+ "src_acc_bclip": 0.9172413793103448,
+ "src_bacc_bclip": 0.7834534435240705,
+ "src_bacc_covidonly_bclip": 0.7873300229182583
+}

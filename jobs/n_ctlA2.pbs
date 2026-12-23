@@ -1,0 +1,18 @@
+#!/bin/bash
+#PBS -N n_ctlA2
+#PBS -q cpuq
+#PBS -l select=1:ncpus=8:mem=32gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/n_ctlA2.log
+# rerun of C1 for glaucoma (PLAN_controls.md, technical note), then the statistics step
+cd $FRAGMM_DIR
+unset PYTHONPATH PYTHONHOME
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NCPUS=8
+mkdir -p $FRAGMM_DIR/tmp_joblib
+export JOBLIB_TEMP_FOLDER=$FRAGMM_DIR/tmp_joblib
+date
+venv/bin/python -W ignore code/controls.py c1 smdg; echo smdg exit $?; date
+venv/bin/python -W ignore code/controls.py stats; echo stats exit $?
+rm -rf $FRAGMM_DIR/tmp_joblib
+echo ALL_DONE

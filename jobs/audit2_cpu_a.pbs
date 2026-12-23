@@ -1,0 +1,19 @@
+#!/bin/bash
+#PBS -N a2_cpuA
+#PBS -q cpuq
+#PBS -l select=1:ncpus=8:mem=30gb
+#PBS -l walltime=16:00:00
+#PBS -j oe
+# Second audit, part A: duplicate audit, LOSO predictions for paired tests, gate-threshold sensitivity.
+cd $FRAGMM_DIR
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 NCPUS=1 PYTHONUNBUFFERED=1
+venv/bin/python code/dup_audit.py > logs/a2_dup.live 2>&1; echo "python exit code $?" >> logs/a2_dup.live
+for KV in ct:roi camelyon:stain; do
+  KIND=${KV%%:*}; VAR=${KV##*:}
+  SEL=only SAVEPREDS=${KIND}_${VAR} venv/bin/python code/scope.py $KIND $VAR results/lp_${KIND}_${VAR}.json losoonly > logs/a2_lp_${KIND}.live 2>&1
+  echo "python exit code $?" >> logs/a2_lp_${KIND}.live
+done
+for M in 2 10 20; do
+  GATE_M=$M SEL=only NOBASE=1 venv/bin/python code/scope.py ct roi results/sens_m${M}_ct_roi.json confonly > logs/a2_m${M}.live 2>&1
+  echo "python exit code $?" >> logs/a2_m${M}.live
+done

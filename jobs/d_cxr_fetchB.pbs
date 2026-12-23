@@ -1,0 +1,14 @@
+#!/bin/bash
+#PBS -N d_cxr_fetchB
+#PBS -q cpuq
+#PBS -l select=1:ncpus=2:mem=12gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/d_cxr_fetchB.log
+cd $FRAGMM_DIR
+unset PYTHONPATH PYTHONHOME
+export OMP_NUM_THREADS=1 JOBTAG=B
+TMP=/tmp/fragmm_$PBS_JOBID; mkdir -p $TMP; trap "rm -rf $TMP" EXIT
+exec > >(tee logs/d_cxr_fetchB.live) 2>&1
+/apps/compilers/anaconda3/bin/python -u code/fetch_cxr.py cxr_meta $TMP /tmp/fragmm_cxr NIH CheXpert Indiana 2>&1 | grep -v outdated
+du -sh /tmp/fragmm_cxr

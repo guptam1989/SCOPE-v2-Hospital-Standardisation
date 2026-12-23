@@ -1,0 +1,20 @@
+#!/bin/bash
+#PBS -N c_smdg_feat
+#PBS -q workq
+#PBS -l select=1:ncpus=6:ngpus=1:mem=32gb
+#PBS -l walltime=10:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/c_smdg_feat.log
+cd $FRAGMM_DIR
+unset PYTHONPATH PYTHONHOME
+exec > >(tee logs/c_smdg_feat.live) 2>&1
+export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
+export CUDA_VISIBLE_DEVICES=$(python3 code/pick_mig.py); echo "pinned to single MIG: $CUDA_VISIBLE_DEVICES"
+TMP=/tmp/fragmm_$PBS_JOBID; mkdir -p $TMP/d; trap "rm -rf $TMP" EXIT
+export HF_HOME=$TMP/hf HF_DATASETS_CACHE=$TMP/hfcache
+F="Warning|warn|tensorflow|cuda_|absl|oneDNN|AVX|use_fast"
+~/.local/bin/kaggle datasets download -d deathtrooper/multichannel-glaucoma-benchmark-dataset -p $TMP/d --unzip -q || exit 1
+du -sh $TMP/d; find $TMP/d -maxdepth 3 -type d | head -30
+ENCSET=v1 venv/bin/python code/extract_harmonised.py smdg $TMP/d raw 2>&1 | grep -vE "$F"
+ENCSET=v2 venv/bin/python code/extract_harmonised.py smdg $TMP/d raw 2>&1 | grep -vE "$F"
+ls -la features | grep smdg

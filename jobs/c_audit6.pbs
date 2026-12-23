@@ -1,0 +1,13 @@
+#!/bin/bash
+#PBS -N c_audit6
+#PBS -q cpuq
+#PBS -l select=1:ncpus=4:mem=16gb
+#PBS -l walltime=06:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/c_audit6.log
+cd $FRAGMM_DIR
+unset PYTHONPATH PYTHONHOME
+export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 NCPUS=1
+venv/bin/python -W ignore code/rev_odir.py > logs/c_audit6.live 2>&1; echo odir exit $? >> logs/c_audit6.live
+cp tables/rev_base.tex tables/rev_base_preE.tex; cp tables/numbers_rev.tex tables/numbers_rev_preE.tex
+venv/bin/python -W ignore code/stats_rev.py >> logs/c_audit6.live 2>&1; echo stats exit $? >> logs/c_audit6.live

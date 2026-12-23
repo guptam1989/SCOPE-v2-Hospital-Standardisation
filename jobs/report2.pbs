@@ -1,0 +1,15 @@
+#!/bin/bash
+#PBS -N report2
+#PBS -q cpuq
+#PBS -l select=1:ncpus=1:mem=8gb
+#PBS -l walltime=02:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/report2.log
+# All tables, figures and macros of the paper, regenerated from result files (second audit included).
+cd $FRAGMM_DIR
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONUNBUFFERED=1
+venv/bin/python code/stats_scope.py results scope_roi > logs/report2.live 2>&1
+venv/bin/python code/make_results.py >> logs/report2.live 2>&1
+venv/bin/python code/calib.py >> logs/report2.live 2>&1
+venv/bin/python code/audit2_stats.py >> logs/report2.live 2>&1
+echo "report exit $?" >> logs/report2.live

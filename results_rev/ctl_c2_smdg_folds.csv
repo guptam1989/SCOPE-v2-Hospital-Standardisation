@@ -1,0 +1,13 @@
+site,all_full_rank,rank_combat_nc_medsiglip,rank_combat_nc_bclip,rank_combat_cls_medsiglip,rank_combat_cls_bclip
+BEH,True,True,True,True,True
+CRFO-v4,True,True,True,True,True
+DRISHTI-GS1,True,True,True,True,True
+FIVES,True,True,True,True,True
+G1020,True,True,True,True,True
+OIA-ODIR,True,True,True,True,True
+OIA-ODIR-OFFLINE,True,True,True,True,True
+OIA-ODIR-ONLINE,True,True,True,True,True
+ORIGA,True,True,True,True,True
+PAPILA,True,True,True,True,True
+REFUGE1,True,True,True,True,True
+sjchoi86-HRF,True,True,True,True,True

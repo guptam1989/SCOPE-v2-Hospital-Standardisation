@@ -1,0 +1,11 @@
+#!/bin/bash
+#PBS -q cpuq
+#PBS -l select=1:ncpus=8:mem=30gb
+#PBS -l walltime=16:00:00
+#PBS -j oe
+cd $FRAGMM_DIR
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 NCPUS=4 PYTHONUNBUFFERED=1
+L=logs/final_${KIND}_${VAR}.live
+venv/bin/python code/scope.py $KIND $VAR results/final_${KIND}_${VAR}.json > $L 2>&1
+echo "python exit code $?" >> $L
+if [ "$KIND" = "matched" ]; then venv/bin/python code/stats_scope.py results scope_$VAR >> $L 2>&1; fi

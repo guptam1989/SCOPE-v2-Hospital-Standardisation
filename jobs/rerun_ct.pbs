@@ -1,0 +1,10 @@
+#!/bin/bash
+#PBS -N fragmm_rerun
+#PBS -q cpuq
+#PBS -l select=1:ncpus=4:mem=24gb
+#PBS -l walltime=06:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/rerun_ct.log
+cd $FRAGMM_DIR
+export OMP_NUM_THREADS=4
+for e in dinov2 bclip; do echo "######## $e"; venv/bin/python code/deconf.py ct features/largect_$e.npz,features/ccccii_$e.npz results/final_deconf_$e.json 2>&1 | grep -vE "Warning|warn"; done

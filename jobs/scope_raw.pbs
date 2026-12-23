@@ -1,0 +1,14 @@
+#!/bin/bash
+#PBS -N scope_ct
+#PBS -q cpuq
+#PBS -l select=1:ncpus=8:mem=30gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/scope_ct.log
+cd $FRAGMM_DIR
+exec > >(tee logs/scope_ct.live) 2>&1
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 NCPUS=6
+F="Warning|warn|Converg"
+for v in raw roi; do venv/bin/python code/scope.py matched $v results/scope_matched_$v.json 2>&1 | grep -vE "$F"; done
+venv/bin/python code/stats_scope.py results 2>&1 | grep -vE "$F"
+for v in raw roi; do venv/bin/python code/scope.py ct $v results/scope_ct_$v.json 2>&1 | grep -vE "$F"; done

@@ -1,0 +1,17 @@
+#!/bin/bash
+#PBS -N fragmm_bclip
+#PBS -q workq
+#PBS -l select=1:ncpus=4:ngpus=1:mem=24gb
+#PBS -l walltime=04:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/biomedclip.log
+set -e
+cd $FRAGMM_DIR
+export CUDA_VISIBLE_DEVICES=$(python3 code/pick_mig.py); echo "pinned to single MIG: $CUDA_VISIBLE_DEVICES"
+venv/bin/python -c "import open_clip" 2>/dev/null || venv/bin/pip install -q open_clip_torch
+TMP=/tmp/fragmm_$PBS_JOBID; mkdir -p $TMP/a $TMP/b; trap "rm -rf $TMP" EXIT
+~/.local/bin/kaggle datasets download -d maedemaftouni/large-covid19-ct-slice-dataset -p $TMP/a --unzip -q
+venv/bin/python code/extract_biomedclip.py largect $TMP/a features/largect_bclip.npz
+rm -rf $TMP/a
+~/.local/bin/kaggle datasets download -d fakaframe082/cc-ccii -p $TMP/b --unzip -q
+venv/bin/python code/extract_biomedclip.py ccccii $TMP/b features/ccccii_bclip.npz

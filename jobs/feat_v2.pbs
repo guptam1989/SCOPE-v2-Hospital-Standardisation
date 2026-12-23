@@ -1,0 +1,22 @@
+#!/bin/bash
+#PBS -N feat_v2
+#PBS -q workq
+#PBS -l select=1:ncpus=6:ngpus=1:mem=32gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/feat_v2.log
+cd $FRAGMM_DIR
+exec > >(tee logs/feat_v2.live) 2>&1
+export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 ENCSET=v2
+export CUDA_VISIBLE_DEVICES=$(python3 code/pick_mig.py); echo "pinned to single MIG: $CUDA_VISIBLE_DEVICES"
+TMP=/tmp/fragmm_$PBS_JOBID; mkdir -p $TMP/a $TMP/b; trap "rm -rf $TMP" EXIT
+export HF_HOME=$TMP/hf HF_DATASETS_CACHE=$TMP/hfcache CAM_N=500 CAM_SLIDE_CAP=80
+F="Warning|warn|tensorflow|cuda_|absl|oneDNN|AVX|use_fast"
+kget() { for i in 1 2 3; do mkdir -p $2/t$i; ~/.local/bin/kaggle datasets download -d $1 -p $2/t$i --unzip -q && { echo $2/t$i; return 0; }; echo "retry $1" >&2; sleep 30; done; return 1; }
+venv/bin/python code/extract_harmonised.py camelyon - stain 2>&1 | grep -vE "$F"
+DA=$(kget maedemaftouni/large-covid19-ct-slice-dataset $TMP/a | tail -1); echo "data at $DA"
+venv/bin/python code/extract_harmonised.py largect $DA roi 2>&1 | grep -vE "$F"
+rm -rf $TMP/a
+DB=$(kget fakaframe082/cc-ccii $TMP/b | tail -1); echo "data at $DB"
+venv/bin/python code/extract_harmonised.py ccccii $DB roi 2>&1 | grep -vE "$F"
+ls -la features | grep -E "medsiglip|uni2|phikon2"

@@ -1,0 +1,17 @@
+#!/bin/bash
+#PBS -N fragmm_feas
+#PBS -q cpuq
+#PBS -l select=1:ncpus=4:mem=16gb
+#PBS -l walltime=01:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/feasibility.log
+set -e
+cd $FRAGMM_DIR
+# private venv that reuses torch from the existing env without modifying it
+if [ ! -x venv/bin/python ]; then
+  $WORK_DIR/.conda/envs/fer_train/bin/python -m venv --system-site-packages venv
+  venv/bin/pip install -q xgboost lightgbm pyarrow
+fi
+PY=venv/bin/python
+$PY code/parse_ictcf.py data/ictcf/iCTCF_CF_R5.txt data/ictcf/r5.csv
+$PY code/feasibility.py data/ictcf/r5.csv results/feasibility.json

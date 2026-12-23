@@ -1,0 +1,6 @@
+analysis,kind,site,variant,ref,auc,auc_ref,absdiff
+c2,camelyon,H0,combat_nc,combat_ens,0.994408,0.994368,3.999999999992898e-05
+c2,camelyon,H1,combat_nc,combat_ens,0.995604,0.9952880000000001,0.00031599999999998296
+c2,camelyon,H2,combat_nc,combat_ens,0.995708,0.995692,1.6000000000016e-05
+c2,camelyon,H3,combat_nc,combat_ens,0.9821120000000001,0.981952,0.000160000000000049
+c2,camelyon,H4,combat_nc,combat_ens,0.9937039999999999,0.993608,9.599999999987396e-05

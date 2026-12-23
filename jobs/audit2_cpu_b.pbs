@@ -1,0 +1,16 @@
+#!/bin/bash
+#PBS -N a2_cpuB
+#PBS -q cpuq
+#PBS -l select=1:ncpus=8:mem=30gb
+#PBS -l walltime=16:00:00
+#PBS -j oe
+# Second audit, part B: sensitivity of SCOPE to the regularisation strength C (LOSO, both imaging datasets).
+cd $FRAGMM_DIR
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 NCPUS=1 PYTHONUNBUFFERED=1
+for C in 0.01 0.02 0.1 0.2 0.5; do
+  for KV in ct:roi camelyon:stain; do
+    KIND=${KV%%:*}; VAR=${KV##*:}
+    SCOPE_C=$C SEL=only NOBASE=1 venv/bin/python code/scope.py $KIND $VAR results/sens_C${C}_${KIND}_${VAR}.json losoonly > logs/a2_C${C}_${KIND}.live 2>&1
+    echo "python exit code $?" >> logs/a2_C${C}_${KIND}.live
+  done
+done

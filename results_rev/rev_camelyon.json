@@ -1,0 +1,287 @@
+{
+ "H0": {
+  "erm_v2in": {
+   "n": 1000,
+   "bacc": 0.969,
+   "auc": 0.996016
+  },
+  "scope_v2": {
+   "n": 1000,
+   "bacc": 0.97,
+   "auc": 0.99576
+  },
+  "scope_v2in_w": {
+   "n": 1000,
+   "bacc": 0.971,
+   "auc": 0.9958719999999999
+  },
+  "erm_rev": {
+   "n": 1000,
+   "bacc": 0.969,
+   "auc": 0.994272
+  },
+  "erm_rev_w": {
+   "n": 1000,
+   "bacc": 0.969,
+   "auc": 0.99434
+  },
+  "scope_rev_eq": {
+   "n": 1000,
+   "bacc": 0.972,
+   "auc": 0.994364
+  },
+  "scope_rev": {
+   "n": 1000,
+   "bacc": 0.972,
+   "auc": 0.99438
+  },
+  "_weights": {
+   "scope_v2in_w": {
+    "uni2": 0.265,
+    "phikon2": 0.256,
+    "medsiglip": 0.242,
+    "bclip": 0.237
+   },
+   "erm_rev_w": {
+    "uni2": 0.261,
+    "phikon2": 0.251,
+    "medsiglip": 0.25,
+    "bclip": 0.237
+   },
+   "scope_rev": {
+    "uni2": 0.261,
+    "phikon2": 0.252,
+    "medsiglip": 0.251,
+    "bclip": 0.236
+   }
+  }
+ },
+ "H1": {
+  "erm_v2in": {
+   "n": 1000,
+   "bacc": 0.962,
+   "auc": 0.995916
+  },
+  "scope_v2": {
+   "n": 1000,
+   "bacc": 0.968,
+   "auc": 0.9954
+  },
+  "scope_v2in_w": {
+   "n": 1000,
+   "bacc": 0.967,
+   "auc": 0.995576
+  },
+  "erm_rev": {
+   "n": 1000,
+   "bacc": 0.97,
+   "auc": 0.995648
+  },
+  "erm_rev_w": {
+   "n": 1000,
+   "bacc": 0.97,
+   "auc": 0.9957400000000001
+  },
+  "scope_rev_eq": {
+   "n": 1000,
+   "bacc": 0.971,
+   "auc": 0.995324
+  },
+  "scope_rev": {
+   "n": 1000,
+   "bacc": 0.971,
+   "auc": 0.995412
+  },
+  "_weights": {
+   "scope_v2in_w": {
+    "uni2": 0.264,
+    "phikon2": 0.257,
+    "medsiglip": 0.245,
+    "bclip": 0.234
+   },
+   "erm_rev_w": {
+    "uni2": 0.26,
+    "phikon2": 0.254,
+    "medsiglip": 0.248,
+    "bclip": 0.237
+   },
+   "scope_rev": {
+    "uni2": 0.261,
+    "phikon2": 0.254,
+    "medsiglip": 0.248,
+    "bclip": 0.237
+   }
+  }
+ },
+ "H2": {
+  "erm_v2in": {
+   "n": 1000,
+   "bacc": 0.9259999999999999,
+   "auc": 0.9904040000000001
+  },
+  "scope_v2": {
+   "n": 1000,
+   "bacc": 0.9450000000000001,
+   "auc": 0.986268
+  },
+  "scope_v2in_w": {
+   "n": 1000,
+   "bacc": 0.946,
+   "auc": 0.986672
+  },
+  "erm_rev": {
+   "n": 1000,
+   "bacc": 0.9470000000000001,
+   "auc": 0.99614
+  },
+  "erm_rev_w": {
+   "n": 1000,
+   "bacc": 0.948,
+   "auc": 0.9961720000000001
+  },
+  "scope_rev_eq": {
+   "n": 1000,
+   "bacc": 0.97,
+   "auc": 0.995656
+  },
+  "scope_rev": {
+   "n": 1000,
+   "bacc": 0.972,
+   "auc": 0.995724
+  },
+  "_weights": {
+   "scope_v2in_w": {
+    "uni2": 0.263,
+    "phikon2": 0.253,
+    "medsiglip": 0.246,
+    "bclip": 0.238
+   },
+   "erm_rev_w": {
+    "uni2": 0.261,
+    "phikon2": 0.252,
+    "medsiglip": 0.249,
+    "bclip": 0.238
+   },
+   "scope_rev": {
+    "uni2": 0.262,
+    "phikon2": 0.253,
+    "medsiglip": 0.248,
+    "bclip": 0.237
+   }
+  }
+ },
+ "H3": {
+  "erm_v2in": {
+   "n": 1000,
+   "bacc": 0.9339999999999999,
+   "auc": 0.983376
+  },
+  "scope_v2": {
+   "n": 1000,
+   "bacc": 0.942,
+   "auc": 0.9818119999999999
+  },
+  "scope_v2in_w": {
+   "n": 1000,
+   "bacc": 0.942,
+   "auc": 0.982444
+  },
+  "erm_rev": {
+   "n": 1000,
+   "bacc": 0.9319999999999999,
+   "auc": 0.98452
+  },
+  "erm_rev_w": {
+   "n": 1000,
+   "bacc": 0.931,
+   "auc": 0.984888
+  },
+  "scope_rev_eq": {
+   "n": 1000,
+   "bacc": 0.948,
+   "auc": 0.982116
+  },
+  "scope_rev": {
+   "n": 1000,
+   "bacc": 0.948,
+   "auc": 0.982492
+  },
+  "_weights": {
+   "scope_v2in_w": {
+    "uni2": 0.263,
+    "phikon2": 0.257,
+    "medsiglip": 0.239,
+    "bclip": 0.241
+   },
+   "erm_rev_w": {
+    "uni2": 0.26,
+    "phikon2": 0.251,
+    "medsiglip": 0.247,
+    "bclip": 0.242
+   },
+   "scope_rev": {
+    "uni2": 0.26,
+    "phikon2": 0.251,
+    "medsiglip": 0.247,
+    "bclip": 0.243
+   }
+  }
+ },
+ "H4": {
+  "erm_v2in": {
+   "n": 1000,
+   "bacc": 0.938,
+   "auc": 0.9933399999999999
+  },
+  "scope_v2": {
+   "n": 1000,
+   "bacc": 0.974,
+   "auc": 0.993232
+  },
+  "scope_v2in_w": {
+   "n": 1000,
+   "bacc": 0.975,
+   "auc": 0.993404
+  },
+  "erm_rev": {
+   "n": 1000,
+   "bacc": 0.9239999999999999,
+   "auc": 0.99348
+  },
+  "erm_rev_w": {
+   "n": 1000,
+   "bacc": 0.925,
+   "auc": 0.993552
+  },
+  "scope_rev_eq": {
+   "n": 1000,
+   "bacc": 0.969,
+   "auc": 0.9936320000000001
+  },
+  "scope_rev": {
+   "n": 1000,
+   "bacc": 0.97,
+   "auc": 0.993756
+  },
+  "_weights": {
+   "scope_v2in_w": {
+    "uni2": 0.267,
+    "phikon2": 0.255,
+    "medsiglip": 0.242,
+    "bclip": 0.236
+   },
+   "erm_rev_w": {
+    "uni2": 0.261,
+    "phikon2": 0.255,
+    "medsiglip": 0.246,
+    "bclip": 0.237
+   },
+   "scope_rev": {
+    "uni2": 0.262,
+    "phikon2": 0.255,
+    "medsiglip": 0.246,
+    "bclip": 0.237
+   }
+  }
+ }
+}

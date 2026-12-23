@@ -1,0 +1,20 @@
+#!/bin/bash
+#PBS -N d_cxr_feat
+#PBS -q workq
+#PBS -l select=1:ncpus=4:ngpus=1:mem=32gb
+#PBS -l walltime=04:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/d_cxr_feat.log
+cd $FRAGMM_DIR
+unset PYTHONPATH PYTHONHOME
+exec > >(tee logs/d_cxr_feat.live) 2>&1
+export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
+export CUDA_VISIBLE_DEVICES=$(python3 code/pick_mig.py); echo "pinned to single MIG: $CUDA_VISIBLE_DEVICES"
+TMP=/tmp/fragmm_$PBS_JOBID; mkdir -p $TMP; trap "rm -rf $TMP" EXIT
+export HF_HOME=$TMP/hf
+F="Warning|warn|tensorflow|cuda_|absl|oneDNN|AVX|use_fast"
+ENCSET=v2 venv/bin/python code/extract_harmonised.py cxr /tmp/fragmm_cxr raw 2>&1 | grep -vE "$F"
+venv/bin/python code/zeroshot_text.py cxr 2>&1 | grep -vE "$F"
+ls -la features | grep -E "cxr"
+# PREREG_cxr.md: sampled images are deleted once the features exist
+if [ -s features/cxr_raw_medsiglip.npz ] && [ -s features/cxr_raw_bclip.npz ]; then cp /tmp/fragmm_cxr/manifest_*.csv results/ 2>/dev/null; rm -rf /tmp/fragmm_cxr; echo "images deleted"; fi

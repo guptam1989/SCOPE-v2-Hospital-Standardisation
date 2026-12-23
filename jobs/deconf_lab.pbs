@@ -1,0 +1,10 @@
+#!/bin/bash
+#PBS -N fragmm_lab
+#PBS -q cpuq
+#PBS -l select=1:ncpus=8:mem=32gb
+#PBS -l walltime=04:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/deconf_lab.log
+cd $FRAGMM_DIR
+export OMP_NUM_THREADS=8
+for k in lab_raw lab lab_miss; do echo "######## $k"; venv/bin/python code/deconf.py $k data/ictcf/r5.csv results/deconf_$k.json 2>&1 | grep -vE "Warning|warn|^[A-Z][a-z].* +[0-9]+ +[0-9]+ +[0-9]+$"; done

@@ -1,0 +1,13 @@
+#!/bin/bash
+#PBS -N scope_dbg
+#PBS -q cpuq
+#PBS -l select=1:ncpus=8:mem=30gb
+#PBS -l walltime=06:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/scope_dbg.log
+cd $FRAGMM_DIR
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 NCPUS=4 PYTHONUNBUFFERED=1
+ulimit -a > logs/scope_dbg.live
+( while true; do ps -u $USER -o pid,pcpu,rss,etime,cmd --sort=-rss | head -8 >> logs/scope_dbg.mon; date >> logs/scope_dbg.mon; sleep 60; done ) &
+venv/bin/python code/scope.py ct raw results/scope_ct_raw.json >> logs/scope_dbg.live 2>&1
+echo "python exit code $?" >> logs/scope_dbg.live

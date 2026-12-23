@@ -1,0 +1,10 @@
+#!/bin/bash
+#PBS -N v2_fig
+#PBS -q cpuq
+#PBS -l select=1:ncpus=1:mem=4gb
+#PBS -l walltime=00:30:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/v2_fig.log
+cd $FRAGMM_DIR
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+venv/bin/python code/make_fig_v2.py

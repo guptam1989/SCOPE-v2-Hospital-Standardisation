@@ -1,0 +1,14 @@
+#!/bin/bash
+#PBS -N fragmm_cc
+#PBS -q workq
+#PBS -l select=1:ncpus=4:ngpus=1:mem=24gb
+#PBS -l walltime=03:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/ccccii.log
+set -e
+cd $FRAGMM_DIR
+export CUDA_VISIBLE_DEVICES=$(python3 code/pick_mig.py); echo "pinned to single MIG: $CUDA_VISIBLE_DEVICES"
+TMP=/tmp/fragmm_$PBS_JOBID; mkdir -p $TMP; trap "rm -rf $TMP" EXIT
+~/.local/bin/kaggle datasets download -d fakaframe082/cc-ccii -p $TMP --unzip -q
+du -sh $TMP; find $TMP -maxdepth 3 -type d | head -20
+venv/bin/python code/extract_ccccii.py $TMP features/ccccii_dinov2.npz

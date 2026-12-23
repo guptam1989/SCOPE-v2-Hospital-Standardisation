@@ -1,0 +1,17 @@
+#!/bin/bash
+#PBS -N d_pad_check
+#PBS -q cpuq
+#PBS -l select=1:ncpus=1:mem=4gb
+#PBS -l walltime=00:30:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/d_pad_check.log
+TMP=/tmp/fragmm_$PBS_JOBID; mkdir -p $TMP; trap "rm -rf $TMP" EXIT
+~/.local/bin/kaggle datasets download -d raddar/padchest-chest-xrays-sample -p $TMP --unzip -q
+find $TMP -type f | sed 's#.*\.##' | sort | uniq -c
+/apps/compilers/anaconda3/bin/python - $TMP <<'P'
+import sys, glob, os, pandas as pd
+r=sys.argv[1]; c=glob.glob(r+"/**/*.csv",recursive=True)[0]; d=pd.read_csv(c)
+im={os.path.basename(f) for f in glob.glob(r+"/**/*.*",recursive=True) if not f.endswith(".csv")}
+print("csv rows",len(d),"images",len(im),"matched",d.ImageID.isin(im).sum())
+print(d[d.ImageID.isin(im)].Projection.value_counts()); print(d[d.ImageID.isin(im)].Labels.head(20).tolist())
+P

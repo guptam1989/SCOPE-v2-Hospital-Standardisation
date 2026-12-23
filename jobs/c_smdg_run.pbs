@@ -1,0 +1,13 @@
+#!/bin/bash
+#PBS -N c_smdg_run
+#PBS -q cpuq
+#PBS -l select=1:ncpus=8:mem=32gb
+#PBS -l walltime=24:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/c_smdg_run.log
+cd $FRAGMM_DIR
+unset PYTHONPATH PYTHONHOME
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NCPUS=4
+venv/bin/python -W ignore code/scope_rev.py smdg all 3 > logs/c_rev_smdg.live 2>&1; echo smdg exit $?
+export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 NCPUS=8
+TEST_MIN=30 ENCS=medsiglip,bclip venv/bin/python -W ignore code/baselines.py smdg raw results/base_smdg_raw > logs/c_base_smdg.live 2>&1; echo bs exit $?

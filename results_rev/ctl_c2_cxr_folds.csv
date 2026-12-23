@@ -1,0 +1,9 @@
+site,all_full_rank,rank_combat_nc_medsiglip,rank_combat_nc_bclip,rank_combat_cls_medsiglip,rank_combat_cls_bclip
+CheXpert,True,True,True,True,True
+Guangzhou,True,True,True,True,True
+Indiana,True,True,True,True,True
+JSRT,True,True,True,True,True
+Montgomery,True,True,True,True,True
+NIH,True,True,True,True,True
+Shenzhen,True,True,True,True,True
+TBX11K,True,True,True,True,True

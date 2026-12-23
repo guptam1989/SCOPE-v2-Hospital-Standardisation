@@ -1,0 +1,36 @@
+#!/bin/bash
+#PBS -N scope_test
+#PBS -q cpuq
+#PBS -l select=1:ncpus=4:mem=16gb
+#PBS -l walltime=00:20:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/scope_test.log
+cd $FRAGMM_DIR
+export OMP_NUM_THREADS=1 NCPUS=4
+venv/bin/python - <<'PY'
+import sys; sys.path.insert(0, "code")
+import numpy as np
+from scope import SCOPE, auc_macro
+rng = np.random.default_rng(0)
+# synthetic: disease direction d, source offsets o_s; sources A (mostly pos), B (mostly neg), test C (balanced)
+D = 50; d = np.zeros(D); d[0] = 1; o = {k: rng.normal(0, 2, D) for k in "ABC"}
+def make(src, npos, nneg):
+    y = np.r_[np.ones(npos), np.zeros(nneg)]
+    X = rng.normal(0, 1, (len(y), D)) + np.outer(y, d) * 1.5 + o[src]
+    return X, np.where(y == 1, "P", "N"), np.array([src] * len(y))
+XA, yA, sA = make("A", 190, 10); XB, yB, sB = make("B", 10, 190); XC, yC, sC = make("C", 100, 100)
+X = np.r_[XA, XB]; y = np.r_[yA, yB]; s = np.r_[sA, sB]
+for lam in [0.0, 1.0]:
+    for em in [False, True]:
+        m = SCOPE(lam=lam, em=em).fit(X, y, s); P = m.predict_proba(XC)
+        print(f"lam={lam} em={em} AUC={auc_macro(yC, P, list(m.classes_)):.3f} bacc={((P.argmax(1)==1)==(yC=='P')).mean():.3f}")
+PY
+venv/bin/python -c "import datasets; print('datasets', datasets.__version__)" || echo "NO datasets"
+venv/bin/python - <<'PY'
+import sys; sys.path.insert(0, "code")
+from harmonise import ct_roi
+from PIL import Image
+import numpy as np
+im = Image.fromarray((np.random.rand(256, 256) * 40).astype(np.uint8)); a = np.array(im); a[60:200, 50:210] = 150; a[100:150, 80:120] = 20
+print("roi out", ct_roi(Image.fromarray(a)).size)
+PY

@@ -1,0 +1,12 @@
+#!/bin/bash
+#PBS -N scope_cam
+#PBS -q cpuq
+#PBS -l select=1:ncpus=8:mem=30gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/scope_cam.log
+cd $FRAGMM_DIR
+exec > >(tee logs/scope_cam.live) 2>&1
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 NCPUS=6
+F="Warning|warn|Converg"
+for v in raw stain; do venv/bin/python code/scope.py camelyon $v results/scope_cam_$v.json 2>&1 | grep -vE "$F"; done

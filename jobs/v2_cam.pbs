@@ -1,0 +1,11 @@
+#!/bin/bash
+#PBS -N v2_cam
+#PBS -q cpuq
+#PBS -l select=1:ncpus=4:mem=24gb
+#PBS -l walltime=20:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/v2_cam.log
+cd $FRAGMM_DIR
+exec > >(tee logs/v2_cam.live) 2>&1
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 NCPUS=4 ENCS=uni2,phikon2,medsiglip,bclip PRIMARY=uni2
+venv/bin/python -W ignore code/carp.py camelyon stain results/auto_cam.json 3 2>&1 | grep -vE "Warning|warn|Converg"

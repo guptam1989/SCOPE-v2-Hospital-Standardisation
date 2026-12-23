@@ -1,0 +1,12 @@
+#!/bin/bash
+#PBS -N a2_stats
+#PBS -q cpuq
+#PBS -l select=1:ncpus=1:mem=8gb
+#PBS -l walltime=01:00:00
+#PBS -j oe
+#PBS -o $FRAGMM_DIR/logs/a2_stats.log
+# Second-audit statistics only (paired bootstrap, sensitivity, deep heads, Wilcoxon), from result files.
+cd $FRAGMM_DIR
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONUNBUFFERED=1
+venv/bin/python code/audit2_stats.py > logs/a2_stats.live 2>&1
+echo "python exit code $?" >> logs/a2_stats.live

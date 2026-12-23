@@ -1,0 +1,14 @@
+#!/bin/bash
+#PBS -q cpuq
+#PBS -N cam_conf
+#PBS -l select=1:ncpus=8:mem=30gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+# Camelyon controlled-confounding rerun (LOSO already done). Variants run one after the other.
+cd $FRAGMM_DIR
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 NCPUS=3 PYTHONUNBUFFERED=1
+for VAR in stain raw; do
+  L=logs/final_camelyon_${VAR}_conf.live
+  venv/bin/python code/scope.py camelyon $VAR results/final_camelyon_${VAR}.json confonly > $L 2>&1
+  echo "python exit code $?" >> $L
+done
