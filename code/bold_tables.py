@@ -1,7 +1,8 @@
 """Bold the best value in the generated result tables (writes tables/<name>_bold.tex).
 
 Run from the manuscript folder after the tables are regenerated: python ../code/bold_tables.py
-Ties at the printed precision are all bolded.
+Ties at the printed precision are all bolded. Math cells use mathbf, because textbf around $...$ does not compile
+with the ieeeaccess class. The method is labelled SCOPE-v2 in every table, including rev_base.
 """
 import re
 
@@ -16,7 +17,18 @@ def val(cell):
 def bold(cell):
     c = cell.strip()
     m = re.match(r"^(\$?[+-]?\d+\.\d+\$?)(.*)$", c)
-    return f"\\textbf{{{m.group(1)}}}{m.group(2)}" if m else c
+    if not m:
+        return c
+    num = m.group(1)
+    if num.startswith("$") and num.endswith("$"):
+        return f"$\\mathbf{{{num[1:-1]}}}${m.group(2)}"
+    return f"\\textbf{{{num}}}{m.group(2)}"
+
+
+def write(path, lines):
+    """Write a table with the method labelled SCOPE-v2."""
+    text = re.sub(r"\bSCOPE(?!-)", "SCOPE-v2", "\n".join(lines))
+    open(path, "w", encoding="utf8", newline="\n").write(text)
 
 
 def rows(lines):
@@ -53,7 +65,7 @@ def per_row(name, groups):
             for g in groups:
                 c = best_in(c, g)
             L[i] = join(c)
-    open(f"tables/{name}_bold.tex", "w", encoding="utf8", newline="\n").write("\n".join(L))
+    write(f"tables/{name}_bold.tex", L)
 
 
 def conf(name):
@@ -90,7 +102,7 @@ def conf(name):
         elif "midrule" in l or "bottomrule" in l:
             flush()
     flush()
-    open(f"tables/{name}_bold.tex", "w", encoding="utf8", newline="\n").write("\n".join(L))
+    write(f"tables/{name}_bold.tex", L)
 
 
 if __name__ == "__main__":
@@ -107,5 +119,7 @@ if __name__ == "__main__":
             c = split(L[i])
             if val(c[col]) == b:
                 c[col] = bold(c[col]); L[i] = join(c)
-    open("tables/rev_decomp_col_bold.tex", "w", encoding="utf8", newline="\n").write("\n".join(L))
+    write("tables/rev_decomp_col_bold.tex", L)
+    # baseline table: already bolded by stats_rev.py, so only the method label is updated
+    write("tables/rev_base.tex", open("tables/rev_base.tex", encoding="utf8").read().split("\n"))
     print("ok")
