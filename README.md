@@ -1,6 +1,6 @@
 # SCOPE-v2: Identifiability-Gated Per-Hospital Standardisation of Frozen Medical Foundation Encoders
 
-Code, job scripts, dated plans and pre-registrations, and result files for the paper
+Code, job scripts, dated plans and pre-specified protocols, and result files for the paper
 "Identifiability-Gated Per-Hospital Standardisation of Frozen Medical Foundation Encoders for Label-Free Adaptation to
 Unseen Hospitals" (P. Sharma and V. Sharma).
 
@@ -10,7 +10,7 @@ Unseen Hospitals" (P. Sharma and V. Sharma).
   Files ending in `_preE` or `_preF` are earlier versions kept for the record.
 - `jobs/` PBS job scripts as run on the cluster. Replace `$FRAGMM_DIR` (project directory) and `$WORK_DIR` with your
   own paths. PBS does not expand variables in `#PBS -o`, so edit those lines too.
-- `plans/` the design note of the final layer, the dated pre-registrations (fundus, glaucoma, chest radiographs) with
+- `plans/` the design note of the final layer, the dated pre-specified protocols (fundus, glaucoma, chest radiographs) with
   their amendments, and the dated plans of the exploratory analyses.
 - `results/`, `results_rev/` result files (CSV/JSON) from which every table and figure of the paper is generated.
 - `figures/` figure files.
